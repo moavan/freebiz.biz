@@ -69,5 +69,15 @@
       page_location: page.href,
       page_referrer: referrer
     });
+    // Only explicitly tagged Kakao CTAs on the two pilot guides.
+    const pilotGuide = /^\/guides\/guide-(005|008)\.html$/.test(current.pathname);
+    const intent = link.getAttribute('data-contact-intent');
+    if (method === 'kakao' && pilotGuide && (intent === 'existing' || intent === 'installation')) {
+      window.gtag('event', intent === 'existing' ? 'guide_terminal_help_click' : 'guide_terminal_install_click', {
+        send_to: measurementId,
+        page_location: page.href,
+        page_referrer: referrer
+      });
+    }
   });
 })();

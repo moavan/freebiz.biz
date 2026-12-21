@@ -13,7 +13,7 @@
     const requestedGoal = new URL(location.href).searchParams.get('goal');
     if (['wireless', 'partner', 'store'].includes(requestedGoal)) document.documentElement.dataset.goal = requestedGoal;
   </script>
-  <link rel="stylesheet" href="assets/start.css">
+  <link rel="stylesheet" href="assets/start.css?v=menu5">
   <script defer src="assets/start.js"></script>
   <script defer src="/assets/analytics.js"></script>
 </head>
@@ -32,6 +32,7 @@
       </a>
       <nav aria-label="상담 분야">
         <a href="?goal=wireless" data-tab="wireless">PG 무선단말기</a>
+        <a href="/nonbusiness.html">비사업자 카드결제</a>
         <a href="?goal=partner" data-tab="partner">영업 제휴</a>
         <a href="?goal=store" data-tab="store">유선·포스</a>
       </nav>

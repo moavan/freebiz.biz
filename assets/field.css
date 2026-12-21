@@ -1,8 +1,10 @@
 /* 모아밴 가맹점사장님 가이드와 블로그 */
 :root{--mv-ink:#1b2434;--mv-tone:#533388;--mv-edge:#e0e4eb}
 .mv-links{display:flex;align-items:stretch;justify-content:center;background:#27213e;color:#fff;position:relative}
-.mv-links a{display:flex;align-items:center;justify-content:center;flex:1 1 0;max-width:285px;min-height:52px;text-decoration:none;gap:.32em;font-size:16px;line-height:1.5;letter-spacing:-.04em;color:inherit;font-weight:650}
+.mv-links a{display:flex;align-items:center;justify-content:center;flex:1 1 0;max-width:228px;min-height:52px;text-decoration:none;gap:.32em;font-size:16px;line-height:1.5;letter-spacing:-.04em;color:inherit;font-weight:650}
 .mv-links a:nth-child(2){background:#583090}
+.mv-links:has([aria-current]) a:nth-child(2){background:transparent}
+.mv-links a[aria-current]{background:#583090}
 .mv-links a+a{border-left:1px solid #ffffff40}
 .mv-links strong{color:#e7d7ff;font-weight:750}
 .mv-links a:hover,.mv-links a:focus-visible{color:white;background:#6741a4;outline:2px solid #d6c3ff;outline-offset:-3px}
@@ -40,11 +42,14 @@ article .toc{font-size:16px;padding:20px 28px}
 .mv-next a{background:#fff;color:#352259;display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;min-height:46px;font-size:16px;border-radius:10px;text-decoration:none;font-weight:700}
 .mv-next a:first-child{background:#c9f7dc;color:#143f2a}
 .mv-reading{display:block;margin-top:25px;font-weight:700;color:var(--mv-tone)}
-@media(max-width:760px){
- .mv-links a{flex-direction:column;gap:0;min-height:58px;white-space:nowrap;font-size:clamp(12px,3.24vw,15px);letter-spacing:-.065em}
+@media(max-width:959px){
+ .mv-links a{flex-direction:column;gap:0;min-height:58px;white-space:nowrap;font-size:clamp(12px,2.9vw,15px);letter-spacing:-.065em}
  .mv-links a:nth-child(2){flex-grow:1.04}
- .mv-links a:nth-child(3){flex-grow:1.29}
- .mv-links a:nth-child(4){flex-grow:1.17}
+ .mv-links a:nth-child(3){flex-grow:.83}
+ .mv-links a:nth-child(4){flex-grow:1.29}
+ .mv-links a:nth-child(5){flex-grow:1.17}
+}
+@media(max-width:760px){
  .article-header h1,.shell .article-header h1{font-size:clamp(26px,7.3vw,34px)}
  .mv-art{margin:12px 0 28px}
  .mv-art img{border-radius:13px}
@@ -52,7 +57,8 @@ article .toc{font-size:16px;padding:20px 28px}
  article .mv-case,article .toc,.mv-memo,.mv-next{padding:19px}
  .mv-next a{flex-grow:1}
 }
-@media(max-width:354px){
- .mv-links{display:grid;grid-template-columns:1fr 1fr}
- .mv-links a{flex-direction:row;gap:.3em;min-height:44px;border-bottom:1px solid #ffffff38}
+@media(max-width:419px){
+ .mv-links{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ .mv-links a{grid-column:span 2;min-height:50px;font-size:13px}
+ .mv-links a:nth-child(n+4){grid-column:span 3;flex-direction:row;gap:.3em;min-height:44px;border-top:1px solid #ffffff38}
 }

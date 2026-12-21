@@ -1,0 +1,52 @@
+/* 모아밴 사장님 가이드와 블로그 */
+:root{--mv-ink:#1b2434;--mv-tone:#533388;--mv-edge:#e0e4eb}
+.mv-links{display:flex;align-items:stretch;justify-content:center;background:#27213e;color:#fff;position:relative}
+.mv-links a{display:flex;align-items:center;justify-content:center;flex:1 1 0;max-width:375px;min-height:52px;text-decoration:none;gap:.32em;font-size:16px;line-height:1.5;letter-spacing:-.04em;color:inherit;font-weight:650}
+.mv-links a:first-child{background:#583090}
+.mv-links a+a{border-left:1px solid #ffffff40}
+.mv-links strong{color:#e7d7ff;font-weight:750}
+.mv-links a:hover,.mv-links a:focus-visible{color:white;background:#6741a4;outline:2px solid #d6c3ff;outline-offset:-3px}
+.article-layout .article-header,.shell .article-header,.wrap .article-header{padding-bottom:16px;margin-bottom:12px;border-bottom:none;text-align:left}
+.article-header h1, .shell .article-header h1{font-size:clamp(31px,3.4vw,47px);font-weight:800;color:var(--mv-ink);line-height:1.31;text-wrap:balance;letter-spacing:-.057em}
+.article-header .article-lead,.article-header .lead{color:#384254;font-size:clamp(18px,1.7vw,21px);letter-spacing:-.023em;line-height:1.8;margin-top:19px}
+.article-header .meta{margin:12px 0 0;font-size:14px;color:#6b6977}
+.article-header .copy-link{margin-top:12px}
+.wrap>article:has(.mv-art),.shell:has(.mv-art) .article-header{max-width:760px;margin-inline:auto}
+.mv-art{display:block;margin:12px auto 36px;max-width:780px;padding:0}
+.mv-art img,.mv-thumb,.post-card .card-image .mv-thumb{width:100%;height:auto;aspect-ratio:1200/630;object-fit:contain;display:block;border-radius:18px}
+.post-card .card-image:has(.mv-thumb){height:auto;aspect-ratio:1200/630;overflow:hidden;background:none}
+.post-card .card-image:has(.mv-thumb) img{border-radius:0}
+.guide-card .mv-thumb,.guide-card a:has(.mv-thumb){display:block;margin-bottom:1em}
+.guide-card a .mv-thumb{margin-bottom:0}
+.guide-card .mv-thumb{border-radius:12px}
+.cards article[hidden]{display:none}
+.guide-card,.post-card{min-width:0}
+.guide-card h2,.post-card h3{line-height:1.45;letter-spacing:-.04em;text-wrap:pretty}
+.article-body .prose-section h2,article .prose-section h2{font-size:clamp(22px,2vw,28px);line-height:1.45;color:var(--mv-ink);letter-spacing:-.047em;text-wrap:pretty}
+.article-body .prose-section p,article .prose-section p,.mv-case p{color:#2b3647;font-size:18px;letter-spacing:-.017em;line-height:1.91;margin:15px 0}
+article .prose-section{margin:40px 0}
+article .mv-case{display:block;position:static;max-width:none;width:auto;margin:36px 0;border:0;border-left:4px solid #784abb;padding:24px 30px;background:#f5f2fb;border-radius:0 16px 16px 0}
+.mv-case b{color:#5d3592;font-size:15px;letter-spacing:-.035em}
+article .mv-case p{margin:6px 0 0;font-weight:500}
+article .toc{font-size:16px;padding:20px 28px}
+.mv-memo{border-top:3px solid #285858;background:#eef7f5;border-radius:0 0 16px 16px;margin:40px 0;padding:25px 30px;color:#1a4140}
+.mv-memo h2{font-size:22px;line-height:1.4;margin:0 0 10px}
+.mv-memo ul{margin:0;padding:0 0 0 1.24em}
+.mv-memo li{padding:6px 0 6px 4px;font-size:17px}
+.mv-next{margin:45px 0 30px;background:#252039;color:#fff;border-radius:20px;padding:32px}
+.mv-next h2{font-size:25px;margin:0 0 10px;letter-spacing:-.04em;line-height:1.35;color:white}
+.mv-next p{line-height:1.72;margin:10px 0;color:#efecf8;font-size:16px}
+.mv-next div{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.mv-next a{background:#fff;color:#352259;display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;min-height:46px;font-size:16px;border-radius:10px;text-decoration:none;font-weight:700}
+.mv-next a:first-child{background:#c9f7dc;color:#143f2a}
+.mv-reading{display:block;margin-top:25px;font-weight:700;color:var(--mv-tone)}
+@media(max-width:760px){
+ .mv-links a{flex-direction:column;gap:0;min-height:58px;white-space:nowrap;font-size:clamp(12px,3.5vw,15px);letter-spacing:-.065em}
+ .mv-links a:nth-child(2){flex-grow:1.12}
+ .article-header h1,.shell .article-header h1{font-size:clamp(26px,7.3vw,34px)}
+ .mv-art{margin:12px 0 28px}
+ .mv-art img{border-radius:13px}
+ .article-body .prose-section p,article .prose-section p,article .mv-case p{font-size:17px;line-height:1.85}
+ article .mv-case,article .toc,.mv-memo,.mv-next{padding:19px}
+ .mv-next a{flex-grow:1}
+}

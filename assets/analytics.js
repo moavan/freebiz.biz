@@ -8,7 +8,7 @@
   const rules = {
     goal: /^(wireless|partner|store)$/,
     origin_goal: /^(wireless|partner|store)$/,
-    utm_source: /^(threads|facebook|instagram|naver|youtube|wordpress)$/,
+    utm_source: /^(threads|facebook|instagram|naver|youtube|wordpress|homepage)$/,
     utm_medium: /^(organic_social|owned_content)$/,
     utm_campaign: /^(moavan_daily3|MOAVAN_PG_\d{6})$/,
     utm_content: /^(g\d{3}-(info|promo)-(steps|faq)|pg_\d{1,10})$/
@@ -18,10 +18,18 @@
     const value = current.searchParams.get(key);
     if (value && rule.test(value)) attribution[key] = value;
   }
+  // 새 블로그 글을 직접 찾은 독자와 다른 채널에서 온 독자를 분리한다.
+  const {article, topic} = document.documentElement?.dataset || {};
+  if (!current.searchParams.has('utm_source') && !current.searchParams.has('utm_content') &&
+      /^\/blog\/field-\d{8}\.html$/.test(current.pathname) &&
+      /^pg_\d{8}[1-7]$/.test(article || '') && rules.goal.test(topic || '')) {
+    Object.assign(attribution, {goal:topic, utm_content:article, utm_source:'homepage', utm_medium:'owned_content'});
+  }
   // Carry only known campaign fields along the guide -> product-page journey.
   if (attribution.utm_content?.startsWith('pg_') && attribution.goal) {
     attribution.origin_goal ||= attribution.goal;
   }
+  if (attribution.origin_goal && !attribution.goal) attribution.goal = attribution.origin_goal;
   for (const link of document.querySelectorAll('a[href]')) {
     if (link.getAttribute('href').startsWith('#')) continue;
     const destination = new URL(link.href, current);

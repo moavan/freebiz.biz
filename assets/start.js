@@ -1,6 +1,21 @@
 (() => {
   'use strict';
   const goal = document.documentElement.dataset.goal;
+  const story = document.getElementById('field-story');
+  const tag = new URL(location.href).searchParams.get('utm_content');
+  if (story && /^pg_\d{8}[1-7]$/.test(tag || '')) {
+    fetch('/blog/', {credentials:'omit'}).then(response => response.ok ? response.text() : '')
+      .then(html => {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const dest = doc.querySelector('[data-original="' + tag + '"] h3 a')?.getAttribute('href');
+        if (dest && /^\/blog\/field-\d{8}\.html$/.test(dest)) {
+          const link = new URL(story.href);
+          link.pathname = dest;
+          story.href = link.href;
+          story.textContent = '이 주제의 실전 안내 ↗';
+        }
+      }).catch(() => {});
+  }
   for (const tab of document.querySelectorAll('a[data-tab]')) {
     // analytics.js에서 허용한 유입 정보만 이어 붙인다.
     if (tab.dataset.tab === goal) tab.setAttribute('aria-current', 'page');

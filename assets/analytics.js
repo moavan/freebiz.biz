@@ -6,6 +6,7 @@
   const measurementId = 'G-0SCHQV5RPX';
   const current = new URL(location.href);
   const rules = {
+    goal: /^(wireless|partner|store)$/,
     utm_source: /^(threads|facebook|instagram|naver|youtube|wordpress)$/,
     utm_medium: /^(organic_social|owned_content)$/,
     utm_campaign: /^(moavan_daily3|MOAVAN_PG_\d{6})$/,
@@ -22,7 +23,7 @@
     const destination = new URL(link.href, current);
     if (destination.origin !== current.origin || !['http:', 'https:'].includes(destination.protocol)) continue;
     for (const [key, value] of Object.entries(attribution)) {
-      if (!destination.searchParams.has(key)) destination.searchParams.set(key, value);
+      if (key !== 'goal' && !destination.searchParams.has(key)) destination.searchParams.set(key, value);
     }
     link.href = destination.href;
   }
@@ -53,6 +54,7 @@
   tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
   tag.referrerPolicy = 'no-referrer';
   document.head.append(tag);
+  let contacted = false;
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a[href]');
     if (!link) return;
@@ -62,13 +64,22 @@
       : destination.hostname === 'pf.kakao.com' && destination.pathname === '/_IxbxgXG/chat' ? 'kakao' : null;
     if (!method) return;
     // No form values, contact text, phone numbers or arbitrary URL queries.
-    window.gtag('event', 'contact_click', {
+    const placement = link.getAttribute('data-placement');
+    const contact = {
       send_to: measurementId,
       contact_method: method,
+      contact_placement: ['hero', 'sticky', 'body'].includes(placement) ? placement : 'other',
+      sales_goal: attribution.goal || 'other',
       content_key: attribution.utm_content || 'direct',
       page_location: page.href,
       page_referrer: referrer
-    });
+    };
+    window.gtag('event', 'contact_click', contact);
+    // 한 페이지를 열고 전화와 카카오톡을 번갈아 눌러도 최초 행동은 한 번만 센다.
+    if (!contacted) {
+      contacted = true;
+      window.gtag('event', 'contact_once', contact);
+    }
     // Only explicitly tagged Kakao CTAs on the two pilot guides.
     const pilotGuide = /^\/guides\/guide-(005|008)\.html$/.test(current.pathname);
     const intent = link.getAttribute('data-contact-intent');

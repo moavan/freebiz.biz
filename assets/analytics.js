@@ -30,6 +30,7 @@
     attribution.origin_goal ||= attribution.goal;
   }
   if (attribution.origin_goal && !attribution.goal) attribution.goal = attribution.origin_goal;
+  if (current.pathname === '/nonbusiness.html') attribution.goal = 'wireless';
   for (const link of document.querySelectorAll('a[href]')) {
     if (link.getAttribute('href').startsWith('#')) continue;
     const destination = new URL(link.href, current);

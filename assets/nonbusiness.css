@@ -1,0 +1,106 @@
+*{box-sizing:border-box}
+:root{--ink:#231c38;--purple:#5d32a0;--muted:#534f62;--line:#dedbe8}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.72 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.032em;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit;text-underline-offset:.22em}
+a:focus-visible,summary:focus-visible,input:focus-visible+label{outline:3px solid #198879;outline-offset:4px}
+h1,h2,h3,p,figure,blockquote,ol{margin:0}
+h1,h2,h3{letter-spacing:-.06em;line-height:1.3}
+h1{font-size:clamp(32px,4.4vw,57px);font-weight:850}
+h2{font-size:clamp(26px,3.1vw,39px)}
+h3{font-size:21px}
+em{color:var(--purple);font-style:normal}
+.frame{width:min(1120px,90%);margin-inline:auto}
+.top,footer{display:flex;align-items:center;gap:26px;font-size:15px}
+.top{min-height:76px;font-weight:650}
+.top a,.buttons a,.talk,.under{text-decoration:none}
+.brand{margin-right:auto;font-size:25px;letter-spacing:-.03em;font-weight:900;color:#563489}
+.ask{color:#563489;border:1px solid #ded5eb;border-radius:24px;padding:6px 16px}
+.cover{background:linear-gradient(104deg,#f9f8ff,#ebe8fb 76%)}
+.hero,.cases,.faq{display:grid;align-items:center;grid-template-columns:1.18fr 1fr;gap:3%}
+.intro{padding:64px 0;position:relative;z-index:1}
+.label{font-size:15px;color:var(--purple);letter-spacing:-.02em;font-weight:800;margin-bottom:14px}
+.label:before{content:"";display:inline-block;width:16px;height:3px;margin:0 9px 4px 0;background:currentColor}
+.lead{margin:22px 0 28px;font-size:clamp(17px,1.5vw,20px);max-width:28em;color:#433c55;line-height:1.72}
+.lead b{color:var(--ink)}
+figure{align-self:end;position:relative}
+figure img{width:100%;display:block;height:auto;mix-blend-mode:multiply;mask-image:linear-gradient(transparent,#000 10%),linear-gradient(90deg,transparent,#000 10%,#000 91%,transparent);mask-composite:intersect}
+figcaption{position:absolute;bottom:14px;right:0;font-size:12px;color:white;background:#211b39da;padding:5px 13px;border-radius:24px}
+.buttons{display:flex;align-items:center;gap:10px}
+.talk,.call{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:53px;padding:11px 23px;border-radius:13px;font-weight:750;line-height:1.45;text-align:center}
+.talk{background:#ffe33f;color:#2e2214}
+.talk:before{content:"";width:17px;height:15px;border-radius:50%;background:currentColor;clip-path:polygon(0 0,100% 0,100% 85%,48% 85%,20% 100%,25% 82%,0 73%)}
+.call{background:var(--ink);color:#fff}
+.under{display:inline-block;margin-top:23px;color:var(--purple);font-weight:700;font-size:15px}
+.under:hover,.top a:hover,.buttons a:hover,.talk:hover{text-decoration:underline}
+.section{padding-block:clamp(48px,7vw,88px)}
+.cases,.faq{grid-template-columns: .85fr 1.15fr;gap:8%}
+.cases h2+p,.fine,li p,.source,details p{color:var(--muted);margin-top:14px}
+.cases h2+p{font-size:18px}
+.fine,.source{font-size:14px}
+.examples{padding:clamp(18px,3vw,38px);border-radius:25px;background:#f6f5fa}
+fieldset{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0;min-width:0}
+legend,fieldset input{position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden}
+label{cursor:pointer;padding:9px 15px;background:white;font-size:15px;font-weight:700;border:1px solid var(--line);border-radius:24px}
+input:checked+label{background:var(--purple);border-color:var(--purple);color:#fff}
+.dialog{width:100%;background:white;border-radius:5px 18px 18px 18px;margin:14px 0 20px;padding:21px;font-size:18px;line-height:1.7;font-weight:550}
+blockquote{display:none}
+#visit:checked~.dialog .visit,#class:checked~.dialog .class,#fair:checked~.dialog .fair{display:block}
+.process{background:#f5f7f4}
+.process .label{color:#22624c}
+ol{counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:42px;list-style:none;padding:0;margin-top:36px}
+li{counter-increment:step;border-top:1px solid #b4cec1;padding-top:23px}
+li:before{content:"0" counter(step);display:block;color:#236349;font-size:17px;font-weight:800;letter-spacing:.01em;margin-bottom:16px}
+.source{margin-top:32px}
+.faq{align-items:start}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:18px;line-height:1.55;cursor:pointer;font-weight:700;padding:20px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--purple);font-size:22px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{margin:0 20px 22px 0}
+.closing{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;padding:clamp(26px,4vw,48px);background:#30244c;color:#fff;border-radius:24px}
+.closing h2{font-size:clamp(23px,2.3vw,30px)}
+.closing p{margin-top:10px;max-width:33em;color:#ebe4f7}
+.closing .call{background:#fff;color:var(--ink)}
+footer{padding-block:36px;color:var(--muted);font-size:14px;flex-wrap:wrap;gap:4px 14px}
+footer a{margin-left:auto}
+.dock{display:none}
+@media(max-width:1000px){
+  .talk,.call{padding-inline:15px}
+  .cases,.faq{gap:5%}
+  ol{gap:22px}
+}
+@media(max-width:760px){
+  .top{min-height:60px;gap:14px;font-size:13px}
+  .brand{font-size:20px}
+  .ask{padding:4px 9px}
+  .hero,.cases,.faq,ol{grid-template-columns:1fr;gap:24px}
+  .hero{gap:0}
+  .intro{padding:35px 0 0}
+  .label{font-size:14px;margin-bottom:10px}
+  h1{font-size:clamp(25px,7.7vw,42px)}
+  .lead{margin:16px 0 0;max-width:35em;font-size:16px}
+  .intro .buttons{display:none}
+  .under{margin-top:16px;font-size:14px}
+  figure{width:min(94%,365px);margin:0 auto}
+  .talk,.call{flex:1;font-size:clamp(13px,3.65vw,16px);padding-inline:7px;min-height:48px;gap:5px}
+  .buttons{gap:7px}
+  .cases h2+p,.dialog,summary{font-size:16px}
+  fieldset{gap:5px}
+  label{padding:9px 11px;font-size:14px}
+  .dialog{padding:16px}
+  .examples .talk,.closing .buttons{width:100%}
+  .closing{padding:25px 18px}
+  .closing p{font-size:15px}
+  li:before{float:left;margin:0 12px 0 0}
+  footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+  .dock{display:flex;position:sticky;bottom:0;z-index:2;padding:9px 5% calc(9px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+  html{scroll-padding-bottom:80px}
+}
+@media(max-width:374px){
+  .top{gap:9px}
+  .top .ask{display:none}
+  label{font-size:13px;padding-inline:8px}
+  .talk:before{display:none}
+}

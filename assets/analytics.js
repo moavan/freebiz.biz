@@ -7,6 +7,7 @@
   const current = new URL(location.href);
   const rules = {
     goal: /^(wireless|partner|store)$/,
+    origin_goal: /^(wireless|partner|store)$/,
     utm_source: /^(threads|facebook|instagram|naver|youtube|wordpress)$/,
     utm_medium: /^(organic_social|owned_content)$/,
     utm_campaign: /^(moavan_daily3|MOAVAN_PG_\d{6})$/,
@@ -18,6 +19,9 @@
     if (value && rule.test(value)) attribution[key] = value;
   }
   // Carry only known campaign fields along the guide -> product-page journey.
+  if (attribution.utm_content?.startsWith('pg_') && attribution.goal) {
+    attribution.origin_goal ||= attribution.goal;
+  }
   for (const link of document.querySelectorAll('a[href]')) {
     if (link.getAttribute('href').startsWith('#')) continue;
     const destination = new URL(link.href, current);

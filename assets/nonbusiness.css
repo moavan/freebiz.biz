@@ -2,7 +2,7 @@
 :root{--ink:#231c38;--purple:#5d32a0;--muted:#534f62;--line:#dedbe8}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.72 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.032em;word-break:keep-all;overflow-wrap:anywhere}
 a{color:inherit;text-underline-offset:.22em}
-a:focus-visible,summary:focus-visible,input:focus-visible+label{outline:3px solid #198879;outline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible+label{outline:3px solid #198879;outline-offset:4px}
 h1,h2,h3,p,figure,blockquote,ol{margin:0}
 h1,h2,h3{letter-spacing:-.06em;line-height:1.3}
 h1{font-size:clamp(32px,4.4vw,57px);font-weight:850}
@@ -45,6 +45,11 @@ input:checked+label{background:var(--purple);border-color:var(--purple);color:#f
 .dialog{width:100%;background:white;border-radius:5px 18px 18px 18px;margin:14px 0 20px;padding:21px;font-size:18px;line-height:1.7;font-weight:550}
 blockquote{display:none}
 #visit:checked~.dialog .visit,#class:checked~.dialog .class,#fair:checked~.dialog .fair{display:block}
+#sample-code:not([hidden]){display:block;margin-top:10px;font-size:14px;color:var(--muted);letter-spacing:0}
+.sample-actions{display:flex;gap:9px;flex-wrap:wrap}
+#copy-sample{cursor:pointer;flex:1 1 auto;min-height:48px;padding:10px 14px;border-radius:13px;border:1px solid var(--purple);background:#fff;color:var(--purple);font:inherit;font-weight:750}
+#copy-sample:hover{background:#f1eaff}
+#copy-status:not(:empty){margin-top:12px;color:var(--purple);font-size:15px;font-weight:650}
 .process{background:#f5f7f4}
 .process .label{color:#22624c}
 ol{counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:42px;list-style:none;padding:0;margin-top:36px}
@@ -91,6 +96,7 @@ footer a{margin-left:auto}
   label{padding:9px 11px;font-size:14px}
   .dialog{padding:16px}
   .examples .talk,.closing .buttons{width:100%}
+  .sample-actions .talk{flex-basis:100%}
   .closing{padding:25px 18px}
   .closing p{font-size:15px}
   li:before{float:left;margin:0 12px 0 0}

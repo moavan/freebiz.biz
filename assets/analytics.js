@@ -9,15 +9,24 @@
     goal: /^(wireless|partner|store)$/,
     origin_goal: /^(wireless|partner|store)$/,
     utm_source: /^(threads|facebook|instagram|naver|youtube|wordpress|homepage)$/,
-    utm_medium: /^(organic_social|owned_content)$/,
-    utm_campaign: /^(moavan_daily3|MOAVAN_PG_\d{6})$/,
-    utm_content: /^(g\d{3}-(info|promo)-(steps|faq)|pg_\d{1,10})$/
+    utm_medium: /^(organic_social|owned_content|paid_social)$/,
+    utm_campaign: /^(moavan_daily3|MOAVAN_PG_\d{6}|moavan_pg_pilot)$/,
+    utm_content: /^(g\d{3}-(info|promo)-(steps|faq)|pg_\d{1,10}|pg_ad_[a-z][a-z0-9]{0,15})$/
   };
   const attribution = {};
   for (const [key, rule] of Object.entries(rules)) {
     const value = current.searchParams.get(key);
     if (value && rule.test(value)) attribution[key] = value;
   }
+  // 광고 식별값이 섞인 링크는 검증한 조합만 기록한다. 잘못된 광고를 일반 글에 더하지 않는다.
+  const paid = attribution.utm_medium === 'paid_social';
+  const pilot = attribution.utm_campaign === 'moavan_pg_pilot';
+  const adKey = attribution.utm_content?.startsWith('pg_ad_');
+  if (Object.keys(rules).some(k => current.searchParams.getAll(k).length > 1) ||
+      ((paid || pilot || adKey) && !(paid && pilot && adKey && ['facebook','instagram'].includes(attribution.utm_source)))) {
+    for (const key of Object.keys(attribution)) if (key.startsWith('utm_')) delete attribution[key];
+  }
+  if (current.pathname === '/event-202612-wired.html') attribution.goal ||= 'store';
   // 새 블로그 글을 직접 찾은 독자와 다른 채널에서 온 독자를 분리한다.
   const {article, topic} = document.documentElement?.dataset || {};
   if (!current.searchParams.has('utm_source') && !current.searchParams.has('utm_content') &&

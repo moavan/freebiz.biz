@@ -63,3 +63,16 @@
   .pg-actions{padding:12px;gap:10px}
   .pg-actions .pg-start{font-size:14px;gap:7px;padding:8px}
 }
+.sticky-header .goal-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-inline:max(0px,calc((100% - 1140px)/2));background:#27213e;color:white;font-size:clamp(15px,1.25vw,18px);letter-spacing:-.04em;line-height:1.5}
+.goal-menu a{display:flex;align-items:center;justify-content:center;gap:.3em;min-height:54px;color:inherit;text-decoration:none;font-weight:650;text-align:center}
+.goal-menu strong{color:#dfceff;font-weight:750}
+.goal-menu a:first-child{background:#583090}
+.goal-menu a:first-child strong{color:#fff}
+.goal-menu a+a{border-left:1px solid #ffffff38}
+.goal-menu a:hover,.goal-menu a:focus-visible{background:#7041ac;outline:2px solid #d6c3ff;outline-offset:-3px}
+@media(max-width:767px){
+  .sticky-header .goal-menu{grid-template-columns:1fr 1.12fr 1fr;font-size:clamp(12px,3.54vw,15px);letter-spacing:-.065em}
+  .goal-menu a{flex-direction:column;gap:0;min-height:60px;white-space:nowrap}
+  .sticky-header .main-items-mobile-nav{padding-block:6px}
+  .sticky-header nav.container{padding-block:9px}
+}

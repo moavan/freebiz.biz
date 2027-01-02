@@ -11,25 +11,43 @@
     utm_source: /^(threads|facebook|instagram|naver|youtube|wordpress|homepage)$/,
     utm_medium: /^(organic_social|owned_content|paid_social)$/,
     utm_campaign: /^(moavan_daily3|MOAVAN_PG_\d{6}|moavan_pg_pilot)$/,
-    utm_content: /^(g\d{3}-(info|promo)-(steps|faq)|pg_\d{1,10}|pg_ad_[a-z][a-z0-9]{0,15})$/
+    utm_content: /^(g\d{3}-(info|promo)-(steps|faq)|pg_\d{1,8}|pg_700000000[1-5]|pg_\d{8}[1-7](?:_(?:t(?:0[1-9]|10)|f0[1-8]|[nsr]0[1-3]|l01))?|pg_ad_[a-z][a-z0-9]{0,15})$/
   };
+  const testVisit = [...current.searchParams].some(([k, v]) =>
+    /^(qa_test|qa|test|preview|internal|debug_mode|traffic_type)$/i.test(k) ||
+    (/^utm_/i.test(k) && /(?:^|[_-])(test|internal|debug|qa)(?:$|[_-])/i.test(v)));
   const attribution = {};
   for (const [key, rule] of Object.entries(rules)) {
     const value = current.searchParams.get(key);
     if (value && rule.test(value)) attribution[key] = value;
   }
-  // 광고 식별값이 섞인 링크는 검증한 조합만 기록한다. 잘못된 광고를 일반 글에 더하지 않는다.
-  const paid = attribution.utm_medium === 'paid_social';
-  const pilot = attribution.utm_campaign === 'moavan_pg_pilot';
-  const adKey = attribution.utm_content?.startsWith('pg_ad_');
-  if (Object.keys(rules).some(k => current.searchParams.getAll(k).length > 1) ||
-      ((paid || pilot || adKey) && !(paid && pilot && adKey && ['facebook','instagram'].includes(attribution.utm_source)))) {
+  // Validate a whole tag set. Dropping just the key can misattribute the session.
+  const {utm_source: source, utm_medium: medium, utm_campaign: campaign, utm_content: key} = attribution;
+  function validTags() {
+    if (Object.keys(rules).some(k => current.searchParams.getAll(k).length > 1 ||
+        (current.searchParams.has(k) && !attribution[k]))) return false;
+    const paid = medium === 'paid_social', pilot = campaign === 'moavan_pg_pilot', ad = key?.startsWith('pg_ad_');
+    if (paid || pilot || ad) return paid && pilot && ad && ['facebook', 'instagram'].includes(source);
+    if (key && !source) return false;
+    const weekly = /^pg_(\d{4})(\d\d)(\d\d)[1-7](?:_([tfnsrl])\d\d)?$/.exec(key);
+    if (!weekly) return !key?.startsWith('g') || !campaign || campaign === 'moavan_daily3';
+    // weekly_release.day_key names a Monday, even across the year boundary.
+    const [, year, month, day, slot] = weekly;
+    const date = [year, month, day].join('-');
+    const monday = new Date(date);
+    if (monday.getUTCDay() !== 1 || !monday.toJSON().startsWith(date)) return false;
+    const channels = {t:'threads', f:'facebook', r:'instagram', s:'youtube', l:'youtube', n:'naver'};
+    if (slot && (source !== channels[slot] || !medium || !campaign)) return false;
+    const expected = ['naver','homepage','wordpress'].includes(source) ? 'owned_content' : 'organic_social';
+    return (!medium || medium === expected) && (!campaign || campaign === 'MOAVAN_PG_' + year + month);
+  }
+  if (!validTags()) {
     for (const key of Object.keys(attribution)) if (key.startsWith('utm_')) delete attribution[key];
   }
   if (current.pathname === '/event-202612-wired.html') attribution.goal ||= 'store';
   // 새 블로그 글을 직접 찾은 독자와 다른 채널에서 온 독자를 분리한다.
   const {article, topic} = document.documentElement?.dataset || {};
-  if (!current.searchParams.has('utm_source') && !current.searchParams.has('utm_content') &&
+  if (![...current.searchParams.keys()].some(k => /^utm_/i.test(k)) &&
       /^\/blog\/field-\d{8}\.html$/.test(current.pathname) &&
       /^pg_\d{8}[1-7]$/.test(article || '') && rules.goal.test(topic || '')) {
     Object.assign(attribution, {goal:topic, utm_content:article, utm_source:'homepage', utm_medium:'owned_content'});
@@ -44,13 +62,17 @@
     if (link.getAttribute('href').startsWith('#')) continue;
     const destination = new URL(link.href, current);
     if (destination.origin !== current.origin || !['http:', 'https:'].includes(destination.protocol)) continue;
-    for (const [key, value] of Object.entries(attribution)) {
-      if (key !== 'goal' && !destination.searchParams.has(key)) destination.searchParams.set(key, value);
+    if (testVisit) destination.searchParams.set('qa_test', '1');
+    // Do not combine the entry tags with a link that already sets a campaign.
+    if (![...destination.searchParams.keys()].some(k => /^utm_/i.test(k))) {
+      for (const [key, value] of Object.entries(attribution)) {
+        if (key !== 'goal' && !destination.searchParams.has(key)) destination.searchParams.set(key, value);
+      }
     }
     link.href = destination.href;
   }
-  // Local previews never send test traffic to the production analytics property.
-  if (!['moavan.com', 'www.moavan.com'].includes(current.hostname)) return;
+  // Do not load Google on local previews or tagged QA journeys.
+  if (testVisit || !['moavan.com', 'www.moavan.com'].includes(current.hostname)) return;
   const page = new URL(current.origin + current.pathname);
   for (const [key, value] of Object.entries(attribution)) page.searchParams.set(key, value);
   let referrer = '';
@@ -65,10 +87,18 @@
     allow_google_signals: false,
     allow_ad_personalization_signals: false
   });
-  window.gtag('event', 'page_view', {
+  const entry = {
     send_to: measurementId,
-    page_location: page.href,
     page_referrer: referrer,
+    entry_source: attribution.utm_source || 'direct',
+    entry_medium: attribution.utm_medium || 'unknown',
+    entry_campaign: attribution.utm_campaign || 'unknown',
+    content_key: attribution.utm_content || 'direct',
+    sales_goal: attribution.goal || 'other'
+  };
+  window.gtag('event', 'page_view', {
+    ...entry,
+    page_location: page.href,
     page_title: document.title
   });
   const tag = document.createElement('script');
@@ -81,20 +111,28 @@
     const link = event.target.closest?.('a[href]');
     if (!link) return;
     const destination = new URL(link.href, current);
-    const method = destination.protocol === 'tel:' ? 'phone'
-      : destination.protocol === 'sms:' ? 'sms'
-      : destination.hostname === 'pf.kakao.com' && destination.pathname === '/_IxbxgXG/chat' ? 'kakao' : null;
+    const number = destination.pathname.replace(/-/g, '');
+    const method = destination.protocol === 'tel:' && ['15442960','01099792343'].includes(number) ? 'phone'
+      : destination.protocol === 'sms:' && number === '01099792343' ? 'sms'
+      : destination.origin === 'https://pf.kakao.com' && destination.pathname === '/_IxbxgXG/chat' ? 'kakao' : null;
     if (!method) return;
     // No form values, contact text, phone numbers or arbitrary URL queries.
-    const placement = link.getAttribute('data-placement');
+    const label = link.getAttribute('data-placement');
+    const placement = ['hero', 'sticky', 'body'].includes(label) ? label
+      : link.closest?.('.mobile-bar, .mobile-contact, .dock') ? 'sticky'
+      : link.closest?.('footer') ? 'footer'
+      : link.closest?.('#contact, .contact-actions, .contact-box') ? 'contact'
+      : link.closest?.('.hero') ? 'hero'
+      : link.closest?.('main, article') ? 'body' : 'other';
+    // Only the contact event carries these markers, never the page view or actual URL.
+    const clickPage = new URL(page.href);
+    clickPage.searchParams.set('mv_method', method);
+    clickPage.searchParams.set('mv_place', placement);
     const contact = {
-      send_to: measurementId,
+      ...entry,
       contact_method: method,
-      contact_placement: ['hero', 'sticky', 'body'].includes(placement) ? placement : 'other',
-      sales_goal: attribution.goal || 'other',
-      content_key: attribution.utm_content || 'direct',
-      page_location: page.href,
-      page_referrer: referrer
+      contact_placement: placement,
+      page_location: clickPage.href
     };
     window.gtag('event', 'contact_click', contact);
     // 한 페이지를 열고 전화와 카카오톡을 번갈아 눌러도 최초 행동은 한 번만 센다.
